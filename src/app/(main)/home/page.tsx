@@ -1,26 +1,30 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+'use client';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, MapPin } from 'lucide-react';
+import { useState } from 'react';
 
-import { Button } from "@/components/ui/button";
-import AiSearchBar from "@/components/app/ai-search-bar";
-import { services } from "@/lib/data";
-import { ServiceCard } from "@/components/app/service-card";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Button } from '@/components/ui/button';
+import AiSearchBar from '@/components/app/ai-search-bar';
+import { services } from '@/lib/data';
+import { ServiceCard } from '@/components/app/service-card';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/components/ui/carousel";
-import { Card, CardContent } from "@/components/ui/card";
+} from '@/components/ui/carousel';
+import { Card, CardContent } from '@/components/ui/card';
+import LocationSwitcher from '@/components/app/location-switcher';
 
 export default function HomePage() {
+  const [location, setLocation] = useState('Bengaluru, India');
   const heroImages = [
-    PlaceHolderImages.find((img) => img.id === "hero1"),
-    PlaceHolderImages.find((img) => img.id === "hero2"),
-    PlaceHolderImages.find((img) => img.id === "hero3"),
+    PlaceHolderImages.find((img) => img.id === 'hero1'),
+    PlaceHolderImages.find((img) => img.id === 'hero2'),
+    PlaceHolderImages.find((img) => img.id === 'hero3'),
   ].filter(Boolean);
 
   return (
@@ -30,12 +34,11 @@ export default function HomePage() {
           <h1 className="font-headline text-3xl font-bold tracking-tight text-foreground">
             Hi, Welcome!
           </h1>
-          <p className="text-muted-foreground">What service do you need today?</p>
+          <p className="text-muted-foreground">
+            What service do you need today?
+          </p>
         </div>
-        <Button variant="outline" className="mt-4 sm:mt-0">
-          <MapPin className="mr-2 h-4 w-4" />
-          Bengaluru, India
-        </Button>
+        <LocationSwitcher location={location} onLocationChange={setLocation} />
       </header>
 
       <div className="mb-8">
@@ -47,7 +50,7 @@ export default function HomePage() {
           <Carousel
             className="w-full"
             opts={{
-              align: "start",
+              align: 'start',
               loop: true,
             }}
           >
