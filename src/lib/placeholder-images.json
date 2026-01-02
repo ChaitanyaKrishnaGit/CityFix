@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "plumbing",
+      "description": "A person fixing a leaky kitchen faucet.",
+      "imageUrl": "https://images.unsplash.com/photo-1720889589894-497c4f4f569e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsZWFreSUyMGZhdWNldHxlbnwwfHx8fDE3NjczNjMwNzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leaky faucet"
+    },
+    {
+      "id": "electrical",
+      "description": "An electrician working on a circuit breaker.",
+      "imageUrl": "https://images.unsplash.com/photo-1673522816016-a27e96c41109?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaXJjdWl0JTIwYnJlYWtlcnxlbnwwfHx8fDE3NjczMzc4MDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "circuit breaker"
+    },
+    {
+      "id": "carpentry",
+      "description": "A carpenter sanding a wooden chair.",
+      "imageUrl": "https://images.unsplash.com/photo-1656870916547-9e6a8a17f6e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3b29kZW4lMjBjaGFpcnxlbnwwfHx8fDE3NjczNjIyMDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wooden chair"
+    },
+    {
+      "id": "painting",
+      "description": "A wall being painted with a roller.",
+      "imageUrl": "https://images.unsplash.com/photo-1602740027538-35973ec88b9e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGFpbnQlMjByb2xsZXJ8ZW58MHx8fHwxNzY3MzUyNTMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "paint roller"
+    },
+    {
+      "id": "ac_repair",
+      "description": "A technician repairing an air conditioner unit.",
+      "imageUrl": "https://images.unsplash.com/photo-1552853160-8ec65527b252?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhaXIlMjBjb25kaXRpb25lcnxlbnwwfHx8fDE3NjczMTcwMDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "air conditioner"
+    },
+    {
+      "id": "appliance_repair",
+      "description": "A person looking at a broken washing machine.",
+      "imageUrl": "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3YXNoaW5nJTIwbWFjaGluZXxlbnwwfHx8fDE3NjczMzkzMTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "washing machine"
+    },
+    {
+      "id": "hero1",
+      "description": "A smiling technician holding tools.",
+      "imageUrl": "https://picsum.photos/seed/hero1/1200/400",
+      "imageHint": "happy technician"
+    },
+    {
+      "id": "hero2",
+      "description": "A modern, clean kitchen with a person pointing to a tap.",
+      "imageUrl": "https://images.unsplash.com/photo-1610177534644-34d881503b83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBraXRjaGVufGVufDB8fHx8MTc2NzI4MDY0OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern kitchen"
+    },
+    {
+      "id": "hero3",
+      "description": "A collage of different home repair services.",
+      "imageUrl": "https://images.unsplash.com/photo-1691775108816-94acfe6105bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxyZXBhaXIlMjBjb2xsYWdlfGVufDB8fHx8MTc2NzM2MzA3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "repair collage"
+    }
+  ]
 }
