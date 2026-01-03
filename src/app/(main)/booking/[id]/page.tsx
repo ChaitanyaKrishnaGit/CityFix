@@ -1,3 +1,5 @@
+'use client';
+
 import { APIProvider } from "@vis.gl/react-google-maps";
 import { notFound } from "next/navigation";
 import { orders, technicians } from "@/lib/data";
