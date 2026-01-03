@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, type ReactNode } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -21,11 +21,13 @@ import { Card, CardContent } from '../ui/card';
 interface AnalyzeIssueDialogProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
+  children?: ReactNode;
 }
 
 export default function AnalyzeIssueDialog({
   isOpen,
   onOpenChange,
+  children,
 }: AnalyzeIssueDialogProps) {
   const [photo, setPhoto] = useState<File | null>(null);
   const [description, setDescription] = useState('');
@@ -103,6 +105,25 @@ export default function AnalyzeIssueDialog({
       resetState();
     }
     onOpenChange(open);
+  }
+
+  if (children) {
+    return (
+       <Dialog open={isOpen} onOpenChange={onOpenChange}>
+        <DialogContent>
+           <DialogHeader>
+          <DialogTitle className="font-headline flex items-center gap-2">
+            <Wand className="w-6 h-6 text-primary" />
+            Live Video Consultation
+          </DialogTitle>
+          <DialogDescription>
+            Show the technician the issue live.
+          </DialogDescription>
+        </DialogHeader>
+          {children}
+        </DialogContent>
+      </Dialog>
+    )
   }
 
   return (
