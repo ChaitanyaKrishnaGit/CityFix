@@ -1,3 +1,4 @@
+'use client';
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { services, technicians as allTechnicians } from "@/lib/data";
@@ -6,12 +7,15 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileUp, Star } from "lucide-react";
 import { TechnicianCard } from "@/components/app/technician-card";
+import { useState } from "react";
+import AnalyzeIssueDialog from "@/components/app/analyze-issue-dialog";
 
 export default function ServiceDetailPage({
   params,
 }: {
   params: { slug: string };
 }) {
+  const [isAnalyzeDialogOpen, setIsAnalyzeDialogOpen] = useState(false);
   const service = services.find((s) => s.id === params.slug);
 
   if (!service) {
@@ -24,6 +28,7 @@ export default function ServiceDetailPage({
   );
 
   return (
+    <>
     <div className="container mx-auto">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2">
@@ -76,7 +81,7 @@ export default function ServiceDetailPage({
                 <p className="text-muted-foreground mb-4">
                     Have an issue? Upload a photo or describe it for an AI-powered instant cost estimate.
                 </p>
-                <Button className="w-full" size="lg">
+                <Button className="w-full" size="lg" onClick={() => setIsAnalyzeDialogOpen(true)}>
                     <FileUp className="mr-2 h-4 w-4"/>
                     Analyze Repair Issue
                 </Button>
@@ -85,5 +90,7 @@ export default function ServiceDetailPage({
         </div>
       </div>
     </div>
+    <AnalyzeIssueDialog isOpen={isAnalyzeDialogOpen} onOpenChange={setIsAnalyzeDialogOpen} />
+    </>
   );
 }
