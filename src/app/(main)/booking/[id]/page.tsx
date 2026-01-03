@@ -1,20 +1,46 @@
 'use client';
 
 import { APIProvider } from "@vis.gl/react-google-maps";
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import { orders, technicians } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Phone, Star } from "lucide-react";
 import TrackingMap from "@/components/app/tracking-map";
 import { Separator } from "@/components/ui/separator";
-import { use } from "react";
+import { useEffect, useState } from "react";
+import type { Order } from "@/lib/types";
+import { Skeleton } from "@/components/ui/skeleton";
 
-export default function BookingPage({ params }: { params: { id: string } }) {
-  const resolvedParams = use(Promise.resolve(params));
-  const order = orders.find((o) => o.id === resolvedParams.id);
+export default function BookingPage() {
+  const params = useParams();
+  const id = Array.isArray(params.id) ? params.id[0] : params.id;
+  const [order, setOrder] = useState<Order | undefined>(undefined);
+  
+  useEffect(() => {
+    if (id) {
+      const foundOrder = orders.find((o) => o.id === id);
+      if (foundOrder) {
+        setOrder(foundOrder);
+      } else {
+        notFound();
+      }
+    }
+  }, [id]);
+
   if (!order) {
-    notFound();
+    return (
+      <div className="container mx-auto">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+             <Skeleton className="h-[400px] w-full md:h-[600px]" />
+          </div>
+          <div className="lg:col-span-1">
+             <Skeleton className="h-[400px] w-full" />
+          </div>
+        </div>
+      </div>
+    )
   }
 
   const technician = technicians.find((t) => t.id === order.technicianId);
