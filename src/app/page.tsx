@@ -6,7 +6,7 @@ import { Icons } from "@/components/app/icons";
 
 export default function RoleSelectionPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
+    <div className="flex min-h-screen flex-col items-center justify-center animated-gradient p-4">
       <div className="mb-12 flex flex-col items-center text-center">
         <Icons.logo className="h-16 w-16 mb-4 text-primary" />
         <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
@@ -50,7 +50,7 @@ function RoleCard({
   href: string;
 }) {
   return (
-    <Card className="transform-gpu transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl">
+    <Card className="transform-gpu transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl bg-background/80 backdrop-blur-sm">
       <CardHeader className="items-center text-center">
         {icon}
         <CardTitle className="font-headline text-3xl">{role}</CardTitle>

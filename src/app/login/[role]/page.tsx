@@ -30,7 +30,7 @@ export default function LoginPage({ params }: { params: { role: 'customer' | 'te
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center animated-gradient px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
             <Link href="/" className="inline-block">
@@ -38,7 +38,7 @@ export default function LoginPage({ params }: { params: { role: 'customer' | 'te
             </Link>
             <h1 className="font-headline text-3xl font-bold mt-4">CityFix AI</h1>
         </div>
-        <Card>
+        <Card className="bg-background/80 backdrop-blur-sm">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">{roleTitle} Login</CardTitle>
             <CardDescription>
