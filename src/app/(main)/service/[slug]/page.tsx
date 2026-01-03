@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileUp, Star, Video } from "lucide-react";
 import { TechnicianCard } from "@/components/app/technician-card";
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, use } from 'react';
 import AnalyzeIssueDialog from "@/components/app/analyze-issue-dialog";
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
@@ -18,7 +18,8 @@ export default function ServiceDetailPage({
   params: { slug: string };
 }) {
   const [isAnalyzeDialogOpen, setIsAnalyzeDialogOpen] = useState(false);
-  const service = services.find((s) => s.id === params.slug);
+  const resolvedParams = use(Promise.resolve(params));
+  const service = services.find((s) => s.id === resolvedParams.slug);
 
   if (!service) {
     notFound();

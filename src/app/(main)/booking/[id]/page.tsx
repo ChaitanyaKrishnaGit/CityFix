@@ -8,9 +8,11 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Phone, Star } from "lucide-react";
 import TrackingMap from "@/components/app/tracking-map";
 import { Separator } from "@/components/ui/separator";
+import { use } from "react";
 
 export default function BookingPage({ params }: { params: { id: string } }) {
-  const order = orders.find((o) => o.id === params.id);
+  const resolvedParams = use(Promise.resolve(params));
+  const order = orders.find((o) => o.id === resolvedParams.id);
   if (!order) {
     notFound();
   }
