@@ -13,14 +13,20 @@ import { Label } from "@/components/ui/label";
 import { Icons } from "@/components/app/icons";
 
 export default function LoginPage({ params }: { params: { role: 'customer' | 'technician' } }) {
-  const role = params.role.charAt(0).toUpperCase() + params.role.slice(1);
+  const { role } = params;
+  const roleTitle = role.charAt(0).toUpperCase() + role.slice(1);
 
   async function handleLogin(formData: FormData) {
     'use server'
     // In a real app, you'd validate credentials here.
     const email = formData.get('email');
-    console.log(`Logging in ${role} with email: ${email}`);
-    redirect('/home');
+    console.log(`Logging in ${roleTitle} with email: ${email}`);
+    
+    if (role === 'technician') {
+      redirect('/technician/dashboard');
+    } else {
+      redirect('/home');
+    }
   }
 
   return (
@@ -34,7 +40,7 @@ export default function LoginPage({ params }: { params: { role: 'customer' | 'te
         </div>
         <Card>
           <CardHeader>
-            <CardTitle className="font-headline text-2xl">{role} Login</CardTitle>
+            <CardTitle className="font-headline text-2xl">{roleTitle} Login</CardTitle>
             <CardDescription>
               Enter your credentials to access your account.
             </CardDescription>
