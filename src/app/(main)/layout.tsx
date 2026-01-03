@@ -39,7 +39,7 @@ export default function MainAppLayout({
           <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
             <Link href="/home" className="flex items-center gap-2 font-semibold font-headline">
               <Icons.logo className="h-6 w-6 text-primary" />
-              <span className="">CityFix AI</span>
+              <span className="">CityFix</span>
             </Link>
             <Button variant="outline" size="icon" className="ml-auto h-8 w-8">
               <Bell className="h-4 w-4" />
@@ -93,7 +93,7 @@ export default function MainAppLayout({
                   className="flex items-center gap-2 text-lg font-semibold mb-4 font-headline"
                 >
                   <Icons.logo className="h-6 w-6 text-primary" />
-                  <span>CityFix AI</span>
+                  <span>CityFix</span>
                 </Link>
                 <Link
                   href="/home"

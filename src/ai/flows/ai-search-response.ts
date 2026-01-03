@@ -29,7 +29,7 @@ const prompt = ai.definePrompt({
   name: 'aiSearchResponsePrompt',
   input: {schema: AISearchResponseInputSchema},
   output: {schema: AISearchResponseOutputSchema},
-  prompt: `You are a search assistant for CityFix AI, a platform connecting users with home repair services and spare parts in India. Respond to the user's query with relevant information about services, products, or local technicians.
+  prompt: `You are a search assistant for CityFix, a platform connecting users with home repair services and spare parts in India. Respond to the user's query with relevant information about services, products, or local technicians.
 
 Query: {{{query}}}
 `,

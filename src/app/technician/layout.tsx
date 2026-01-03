@@ -39,7 +39,7 @@ export default function TechnicianLayout({
           <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
             <Link href="/technician/dashboard" className="flex items-center gap-2 font-semibold font-headline">
               <Icons.logo className="h-6 w-6 text-primary" />
-              <span className="">CityFix AI (Tech)</span>
+              <span className="">CityFix (Tech)</span>
             </Link>
             <Button variant="outline" size="icon" className="ml-auto h-8 w-8">
               <Bell className="h-4 w-4" />
@@ -100,7 +100,7 @@ export default function TechnicianLayout({
                   className="flex items-center gap-2 text-lg font-semibold mb-4 font-headline"
                 >
                   <Icons.logo className="h-6 w-6 text-primary" />
-                  <span>CityFix AI (Tech)</span>
+                  <span>CityFix (Tech)</span>
                 </Link>
                 <Link
                   href="/technician/dashboard"
